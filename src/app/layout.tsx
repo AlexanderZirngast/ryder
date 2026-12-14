@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/features/themeSwitch/theme-provider";
 import { AppLayout } from "@/components/app-layout";
 import { auth } from "@/utils/auth";
-import { redirect } from "next/navigation";
 import { headers } from "next/headers";
+import { Toaster } from "@/components/ui/toast"
 
 const geistHeading = Geist({
   subsets: ["latin"],
@@ -68,7 +68,9 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <AppLayout>{children}</AppLayout>
+          
         </ThemeProvider>
+        <Toaster />
       </body>
     </html>
   );

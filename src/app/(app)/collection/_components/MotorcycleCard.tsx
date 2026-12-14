@@ -5,20 +5,20 @@ import Image from "next/image";
 import { Field } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { deleteMotorcyle } from "../actions";
+import { useSidePanel } from "@/features/creation/use-side-panel";
+import MotorcycleForm from "@/features/addMotorcycle/motorcycle-form";
+import { Motorcycle } from "@/generated/prisma/client";
+
 
 interface MotorcycleCardProps {
-  motorcycle: {
-    id: string;
-    manufacturer: string;
-    model: string;
-    year: number;
-    powerHp?: number | null;
-    odometer?: number | null;
-    imageUrl?: string | null;
-  };
+  motorcycle: Motorcycle
 }
 
 export function MotorcycleCard({ motorcycle }: MotorcycleCardProps) {
+
+
+
+  const {openPanel, panel } = useSidePanel()
   return (
     <Card className=" max-w-sm  overflow-hidden p-0 transition-shadow hover:shadow-lg">
       <div className="relative h-40 bg-muted">
@@ -51,20 +51,24 @@ export function MotorcycleCard({ motorcycle }: MotorcycleCardProps) {
 
           <Badge variant={"secondary"} className="flex items-center gap-1.5">
             <Zap className="size-4" />
-            <span>{motorcycle.powerHp ?? "—"} HP</span>
+            <span>{motorcycle.powerHP ?? "—"} HP</span>
           </Badge>
 
           <Badge variant={"secondary"} className="flex items-center gap-1.5">
             <Gauge className="size-4" />
             <span>
-              {motorcycle.odometer?.toLocaleString() ?? "—"} km
+              {motorcycle.odoMeter?.toLocaleString() ?? "—"} km
             </span>
           </Badge>
         </div>
       </CardContent>
       <CardFooter>
         <Field orientation={"horizontal"} className="flex justify-end gap-2">
-            <Button variant={"ghost"}><SquarePen  className="w-4 h-4"/></Button>
+            <Button variant={"ghost"} onClick={() => openPanel({
+              content: <MotorcycleForm motorcycle={motorcycle}  />,
+              title: "Edit Motorcycle",
+              description: "Change information for your motorcycle"
+            })}><SquarePen  className="w-4 h-4"/></Button>
             <Button variant={"ghost"} onClick={() => deleteMotorcyle(motorcycle.id)}><Trash2/></Button>
         </Field>
       </CardFooter>

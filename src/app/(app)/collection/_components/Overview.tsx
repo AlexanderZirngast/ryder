@@ -17,7 +17,7 @@ export default function Overview() {
         setMotorcycles(await getAllMotorcycles(session.data?.user.id));
     };
     loadData();
-  }, []);
+  }, [motorcycles]);
 
   const { openPanel } = useSidePanel();
   return (
